@@ -1,140 +1,335 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
-
+import React, { useRef } from "react";
+import emailjs from "@emailjs/browser";
+import { motion } from "framer-motion";
+import { Mail, User, MessageSquare, Phone } from "lucide-react";
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 export default function Contact() {
-    const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-    const [isSubmitting, setIsSubmitting] = useState(false);
+  const form = useRef();
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        // Simulate API call
-        setTimeout(() => {
-            setIsSubmitting(false);
-            setFormState({ name: '', email: '', message: '' });
-            alert("Message sent successfully!");
-        }, 1500);
-    };
+  const sendEmail = (e) => {
+    e.preventDefault();
 
-    return (
-        <section id="contact" className="py-24 relative overflow-hidden">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+    console.log("WORKING");
 
-            <div className="container mx-auto px-4 md:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <h2 className="text-4xl font-bold mb-4">Get In <span className="text-secondary">Touch</span></h2>
-                    <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full" />
-                    <p className="text-foreground/70 mt-6 max-w-2xl mx-auto">
-                        Ready to start a project or simply want to say hello? Drop me a message and I'll get back to you as soon as possible.
-                    </p>
-                </motion.div>
+    emailjs
+      .sendForm(
+        "service_6m1o9jh",
+        "template_xqsn92b",
+        form.current,
+        "1totlK2bGuF9BmL5u",
+      )
+      .then((result) => {
+        console.log(result.text);
 
-                <div className="grid lg:grid-cols-5 gap-12 items-start">
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="lg:col-span-2 flex flex-col gap-8"
-                    >
-                        <div className="glass p-6 rounded-2xl border border-white/5 flex items-start gap-4 hover:border-primary/30 transition-colors">
-                            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
-                                <Mail className="w-6 h-6" />
-                            </div>
-                            <div>
-                                <h4 className="text-lg font-semibold mb-1">Email</h4>
-                                <a href="mailto:khalilelqaddabi9@gmail.com" className="text-foreground/70 hover:text-primary transition-colors">khalilelqaddabi9@gmail.com</a>
-                            </div>
-                        </div>
+        alert("Message sent successfully!");
 
-                        <div className="glass p-6 rounded-2xl border border-white/5 flex items-start gap-4 hover:border-primary/30 transition-colors">
-                            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
-                                <Phone className="w-6 h-6" />
-                            </div>
-                            <div>
-                                <h4 className="text-lg font-semibold mb-1">Phone</h4>
-                                <p className="text-foreground/70">0635022101</p>
-                            </div>
-                        </div>
+        form.current.reset();
+      })
+      .catch((error) => {
+        console.log(error);
 
-                        <div className="glass p-6 rounded-2xl border border-white/5 flex items-start gap-4 hover:border-primary/30 transition-colors">
-                            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
-                                <MapPin className="w-6 h-6" />
-                            </div>
-                            <div>
-                                <h4 className="text-lg font-semibold mb-1">Location</h4>
-                                <p className="text-foreground/70">Remote / Worldwide</p>
-                            </div>
-                        </div>
-                    </motion.div>
+        alert(error.text || "Failed to send message.");
+      });
+  };
 
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="lg:col-span-3 glass p-8 rounded-3xl border border-white/5"
-                    >
-                        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-                            <div className="grid md:grid-cols-2 gap-6">
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="name" className="text-sm font-medium text-foreground/80">Your Name</label>
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        value={formState.name}
-                                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                                        required
-                                        className="bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
-                                        placeholder="John Doe"
-                                    />
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="email" className="text-sm font-medium text-foreground/80">Your Email</label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        value={formState.email}
-                                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                                        required
-                                        className="bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
-                                        placeholder="john@example.com"
-                                    />
-                                </div>
-                            </div>
+  return (
+    <section id="contact" className="relative py-28 overflow-hidden">
+      {/* Background Glow */}{" "}
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary/10 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/10 blur-[140px] rounded-full pointer-events-none" />
+      <div className="container mx-auto px-6 lg:px-12 relative z-10">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <div className="flex justify-center items-center gap-3 mb-5">
+            <div className="w-10 h-[2px] bg-gradient-to-r from-primary to-secondary" />
 
-                            <div className="flex flex-col gap-2">
-                                <label htmlFor="message" className="text-sm font-medium text-foreground/80">Your Message</label>
-                                <textarea
-                                    id="message"
-                                    value={formState.message}
-                                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                                    required
-                                    rows="5"
-                                    className="bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all resize-none"
-                                    placeholder="Tell me about your project..."
-                                />
-                            </div>
+            <span className="uppercase tracking-[0.35em] text-xs text-primary">
+              06 // CONTACT
+            </span>
+          </div>
 
-                            <button
-                                type="submit"
-                                disabled={isSubmitting}
-                                className="bg-primary hover:bg-primary/90 text-white font-medium py-4 rounded-xl flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] disabled:opacity-70 disabled:hover:scale-100 shadow-[0_0_15px_rgba(170,59,255,0.3)] mt-2"
-                            >
-                                {isSubmitting ? (
-                                    <span className="animate-pulse">Sending...</span>
-                                ) : (
-                                    <>Send Message <Send className="w-4 h-4 ml-2" /></>
-                                )}
-                            </button>
-                        </form>
-                    </motion.div>
-                </div>
+          <h2 className="text-4xl md:text-6xl font-bold mb-6">
+            Let’s{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary">
+              Connect
+            </span>
+          </h2>
+
+          <p className="text-white/65 max-w-2xl mx-auto text-lg leading-relaxed">
+            Have a project idea, collaboration, or opportunity? Feel free to
+            send me a message.
+          </p>
+        </motion.div>
+
+        {/* Form */}
+        <motion.form
+          ref={form}
+          onSubmit={sendEmail}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="
+        max-w-3xl mx-auto
+        glass rounded-[2rem]
+        border border-white/10
+        p-8 lg:p-10
+        shadow-2xl
+        flex flex-col gap-6
+      "
+        >
+          {/* Name */}
+          <div className="relative">
+            <User className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-primary" />
+
+            <input
+              type="text"
+              name="user_name"
+              placeholder="Your Name"
+              required
+              className="
+            w-full h-14 pl-14 pr-5
+            rounded-2xl
+            bg-white/5
+            border border-white/10
+            outline-none
+            text-white
+            placeholder:text-white/35
+            focus:border-primary
+            transition-all
+          "
+            />
+          </div>
+
+          {/* Email */}
+          <div className="relative">
+            <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-primary" />
+
+            <input
+              type="email"
+              name="user_email"
+              placeholder="Your Email"
+              required
+              className="
+            w-full h-14 pl-14 pr-5
+            rounded-2xl
+            bg-white/5
+            border border-white/10
+            outline-none
+            text-white
+            placeholder:text-white/35
+            focus:border-primary
+            transition-all
+          "
+            />
+          </div>
+
+          {/* Message */}
+          <div className="relative">
+            <MessageSquare className="absolute left-5 top-6 w-5 h-5 text-primary" />
+
+            <textarea
+              name="message"
+              placeholder="Your Message"
+              required
+              rows="6"
+              className="
+            w-full pl-14 pr-5 py-5
+            rounded-2xl
+            bg-white/5
+            border border-white/10
+            outline-none
+            text-white
+            placeholder:text-white/35
+            focus:border-primary
+            transition-all
+            resize-none
+          "
+            />
+          </div>
+
+          {/* Button */}
+          <button
+            type="submit"
+            className="
+          h-14 rounded-2xl
+          bg-gradient-to-r from-primary to-secondary
+          text-white font-semibold
+          hover:scale-[1.02]
+          transition-all duration-300
+          shadow-[0_0_40px_rgba(139,92,246,0.35)]
+        "
+          >
+            Send Message
+          </button>
+        </motion.form>
+
+        {/* Contact Info Cards */}
+        <div className="max-w-6xl mx-auto mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Email */}
+          <a
+            href="mailto:khalilelqaddabi9@gmail.com"
+            className="
+      group relative overflow-hidden
+      rounded-[1.7rem]
+      border border-white/10
+      bg-white/[0.03]
+      backdrop-blur-xl
+      p-6
+      transition-all duration-500
+      hover:-translate-y-2
+      hover:border-primary/40
+      hover:shadow-[0_0_40px_rgba(168,85,247,0.18)]
+    "
+          >
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/10 to-secondary/10" />
+
+            <div className="relative z-10">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-secondary text-white mb-5">
+                <Mail size={22} />
+              </div>
+
+              <h3 className="text-xl font-semibold text-white mb-2">Email</h3>
+
+              <p className="text-white/60 break-all">
+                khalilelqaddabi9@gmail.com
+              </p>
             </div>
-        </section>
-    );
+          </a>
+
+          {/* Phone */}
+          <a
+            href="tel:0635022101"
+            className="
+      group relative overflow-hidden
+      rounded-[1.7rem]
+      border border-white/10
+      bg-white/[0.03]
+      backdrop-blur-xl
+      p-6
+      transition-all duration-500
+      hover:-translate-y-2
+      hover:border-primary/40
+      hover:shadow-[0_0_40px_rgba(168,85,247,0.18)]
+    "
+          >
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/10 to-secondary/10" />
+
+            <div className="relative z-10">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-secondary text-white mb-5">
+                <Phone size={22} />
+              </div>
+
+              <h3 className="text-xl font-semibold text-white mb-2">Phone</h3>
+
+              <p className="text-white/60">0635022101</p>
+            </div>
+          </a>
+
+          {/* Instagram */}
+          <a
+            href="https://www.instagram.com/khalilelqa?igsh=MTU0NzJ2em10dzJ0bQ=="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+      group relative overflow-hidden
+      rounded-[1.7rem]
+      border border-white/10
+      bg-white/[0.03]
+      backdrop-blur-xl
+      p-6
+      transition-all duration-500
+      hover:-translate-y-2
+      hover:border-primary/40
+      hover:shadow-[0_0_40px_rgba(168,85,247,0.18)]
+    "
+          >
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/10 to-secondary/10" />
+
+            <div className="relative z-10">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-secondary text-white mb-5">
+                <FaInstagram size={22} />
+              </div>
+
+              <h3 className="text-xl font-semibold text-white mb-2">
+                Instagram
+              </h3>
+
+              <p className="text-white/60">@khalilelqa</p>
+            </div>
+          </a>
+
+          {/* LinkedIn */}
+          <a
+            href="https://www.linkedin.com/in/khalil-el-qaddabi-34b8a93aa/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+    group relative overflow-hidden
+    rounded-[1.7rem]
+    border border-white/10
+    bg-white/[0.03]
+    backdrop-blur-xl
+    p-6
+    transition-all duration-500
+    hover:-translate-y-2
+    hover:border-primary/40
+    hover:shadow-[0_0_40px_rgba(168,85,247,0.18)]
+  "
+          >
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/10 to-secondary/10" />
+
+            <div className="relative z-10">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-secondary text-white mb-5">
+                <FaLinkedin size={22} />
+              </div>
+
+              <h3 className="text-xl font-semibold text-white mb-2">
+                LinkedIn
+              </h3>
+
+              <p className="text-white/60 break-all">Khalil El Qaddabi</p>
+            </div>
+          </a>
+          {/* X / Twitter */}
+          <a
+            href="https://x.com/elqaddabikhalil"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+    group relative overflow-hidden
+    rounded-[1.7rem]
+    border border-white/10
+    bg-white/[0.03]
+    backdrop-blur-xl
+    p-6
+    transition-all duration-500
+    hover:-translate-y-2
+    hover:border-primary/40
+    hover:shadow-[0_0_40px_rgba(168,85,247,0.18)]
+  "
+          >
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/10 to-secondary/10" />
+
+            <div className="relative z-10">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-secondary text-white mb-5">
+                <FaXTwitter size={20} />
+              </div>
+
+              <h3 className="text-xl font-semibold text-white mb-2">
+                X / Twitter
+              </h3>
+
+              <p className="text-white/60 break-all">@elqaddabikhalil</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
 }
